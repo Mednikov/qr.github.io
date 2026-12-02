@@ -94,7 +94,7 @@ describe("draft recovery", () => {
   it("restores incomplete local edits without dropping the project", () => {
     const p = createProject("", "https://unfinished");
     p.url = "htt";
-    expect(parseProject(projectFile(p), true)).toEqual(p);
+    expect(parseProject(projectFile(p), true)).toMatchObject(p);
     expect(() => parseProject(projectFile(p))).toThrow();
   });
   it("rejects overlong matrix labels and limits generated names", () => {

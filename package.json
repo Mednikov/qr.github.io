@@ -11,24 +11,25 @@
     "postinstall": "node scripts/prepare-kit.mjs"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "ic-kit": "https://codeload.github.com/icdesign-bt/ic-kit/tar.gz/refs/tags/v0.2.0",
-    "qrcode": "^1.5.4",
-    "jszip": "^3.10.1",
     "exceljs": "^4.4.0",
+    "ic-kit": "https://codeload.github.com/icdesign-bt/ic-kit/tar.gz/refs/tags/v0.2.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
     "lz-string": "^1.5.0",
-    "lucide-react": "^0.468.0"
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/qrcode": "^1.5.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.10.1",
     "typescript": "~5.7.2",
     "vite": "^6.0.5",
-    "vitest": "^3.0.0",
-    "jsqr": "^1.4.0"
+    "vitest": "^3.0.0"
   },
   "engines": {
     "node": ">=20"

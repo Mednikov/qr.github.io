@@ -356,11 +356,15 @@ export default function App() {
   const [projects, setProjects] = useState(initial.projects);
   const [shared, setShared] = useState(initial.shared);
   const [storageReady, setStorageReady] = useState(!initial.storageFailed);
-  const [storageError, setStorageError] = useState(initial.error);
+  const [storageError, setStorageError] = useState(
+    initial.storageFailed ? initial.error : "",
+  );
   const [page, setPage] = useState<Page>("projects");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalState>(null);
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState(
+    initial.storageFailed ? "" : initial.error,
+  );
   const [busy, setBusy] = useState(false);
   const [query, setQuery] = useState("");
   const [previewId, setPreviewId] = useState("");
@@ -500,6 +504,8 @@ export default function App() {
           {nav.map((n) => (
             <button
               key={n.key}
+              aria-label={n.label}
+              title={n.label}
               className={`nav-item ${page === n.key ? "active" : ""}`}
               onClick={() => home(n.key)}
             >
