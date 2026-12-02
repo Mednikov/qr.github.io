@@ -43,13 +43,21 @@ a {
 button {
   color: inherit;
 }
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #6c64e9;
-  outline-offset: 3px;
+/* Keep focus behavior without displaying browser or kit focus rings. */
+#root :focus,
+#root :focus-visible {
+  outline: none !important;
+}
+
+/* IC kit fields should keep their resting border and spacing on focus. */
+#root div:has(> input):focus-within {
+  border-color: var(--tf-border-color);
+  border-width: var(--tf-border-width);
+  padding: var(--tf-padding-y) var(--tf-padding-x);
+}
+
+#root div[data-error="true"]:focus-within {
+  border-color: var(--color-error);
 }
 h1,
 h2,
