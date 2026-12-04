@@ -83,11 +83,12 @@ button:focus-visible {
 }
 .workspace {
   display: grid;
-  grid-template-columns: 220px minmax(0, 620px) 280px;
-  max-width: 1120px;
+  grid-template-columns: 280px minmax(0, 620px) 280px;
+  max-width: 1180px;
   min-height: 100dvh;
   margin: 0 auto;
   align-items: start;
+  justify-content: center;
 }
 .navigation {
   position: sticky;
@@ -519,9 +520,6 @@ input[type="checkbox"] {
   align-items: center;
   margin-top: 16px;
 }
-.menu-closed {
-  grid-template-columns: 220px minmax(0, 620px) 280px;
-}
 .menu-closed .navigation {
   display: none;
 }
@@ -608,7 +606,7 @@ input[type="checkbox"] {
 @media (max-width: 1160px) {
   .workspace,
   .menu-closed {
-    grid-template-columns: 190px minmax(0, 620px) 260px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 620px) minmax(0, 1fr);
     margin-inline: 20px;
   }
   .tree-node {
@@ -618,8 +616,11 @@ input[type="checkbox"] {
 @media (max-width: 1000px) {
   .workspace,
   .menu-closed {
-    grid-template-columns: 76px minmax(0, 620px) 250px;
-    margin-inline: 0;
+    grid-template-columns: 76px minmax(0, 620px) 76px;
+    max-width: 772px;
+    margin-inline: auto;
+    grid-template-rows: min-content auto;
+    align-content: start;
   }
   .navigation {
     padding: 0 10px 20px;
@@ -638,27 +639,12 @@ input[type="checkbox"] {
   .tree-node {
     min-width: 340px;
   }
-  .preview-column {
-    padding-inline: 16px;
-  }
-}
-@media (max-width: 850px) {
-  .workspace,
-  .menu-closed {
-    grid-template-columns: 76px minmax(0, 620px);
-    max-width: 696px;
-    margin: 0 auto;
-  }
   .navigation {
     grid-row: 1 / span 2;
   }
-  .workspace,
-  .menu-closed {
-    grid-template-rows: min-content auto;
-    align-content: start;
-  }
   .preview-column {
     grid-column: 2;
+    grid-row: 2;
     position: static;
     max-height: none;
     padding: 24px;
@@ -670,14 +656,8 @@ input[type="checkbox"] {
     max-width: 320px;
     margin: auto;
   }
-  .main-column {
-    min-height: 100dvh;
-  }
   .with-preview .main-column {
     min-height: auto;
-  }
-  .tree-node {
-    min-width: 340px;
   }
 }
 @media (max-width: 620px) {

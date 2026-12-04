@@ -319,39 +319,50 @@ export default function App() {
         return true;
       })
     : [];
+  const Brand = active || page !== "projects" ? "button" : "div";
+  const ProjectsNav = page === "projects" ? "div" : "button";
+  const StatisticsNav = page === "stats" ? "div" : "button";
   return (
     <div
       className={`workspace ${menuOpen ? "" : "menu-closed"} ${active && previewOpen ? "with-preview" : ""}`}
     >
       <aside className="navigation" aria-label="Меню">
-        <button className="wordmark" aria-label="QR-проекты" onClick={home}>
+        <Brand
+          className="wordmark"
+          aria-label="QR-проекты"
+          onClick={Brand === "button" ? home : undefined}
+        >
           <span className="brand-mark">
             <QrCode size={23} />
           </span>
           <span>QR-проекты</span>
-        </button>
-        <button
+        </Brand>
+        <ProjectsNav
           className={`nav-item ${page === "projects" ? "active" : ""}`}
           aria-label="Проекты"
           aria-current={page === "projects" ? "page" : undefined}
-          onClick={home}
+          onClick={ProjectsNav === "button" ? home : undefined}
         >
           <FolderOpen size={19} />
           <span>Проекты</span>
           <span className="count">{projects.length}</span>
-        </button>
-        <button
+        </ProjectsNav>
+        <StatisticsNav
           className={`nav-item ${page === "stats" ? "active" : ""}`}
           aria-label="Статистика"
           aria-current={page === "stats" ? "page" : undefined}
-          onClick={() => {
-            home();
-            setPage("stats");
-          }}
+          onClick={
+            StatisticsNav === "button"
+              ? () => {
+                  home();
+                  setPage("stats");
+                }
+              : undefined
+          }
         >
           <ChartNoAxesCombined size={19} />
           <span>Статистика</span>
-        </button>
+        </StatisticsNav>
       </aside>
       <main className="main-column">
         <header className="topbar">
